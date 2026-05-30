@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Smart Job Finder - Search jobs across multiple platforms">
+  <meta name="theme-color" content="#6366f1">
+  <title>Smart Job Finder</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="/" class="header__logo">
+        <svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="2" y="10" width="24" height="16" rx="3" stroke="currentColor" stroke-width="2"/>
+          <path d="M8 10V7a6 6 0 0 1 12 0v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="14" cy="17" r="2" fill="currentColor"/>
+        </svg>
+        <span data-i18n="appName">Smart Job Finder</span>
+      </a>
+
+      <form class="header__search" id="headerSearch" role="search">
+        <svg class="header__search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="headerQuery" class="header__input" data-i18n-placeholder="searchPlaceholder" placeholder="Job title, keyword, or company" autocomplete="off">
+        <span class="header__search-sep"></span>
+        <svg class="header__search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <input type="text" id="headerLocation" class="header__input header__input--loc" data-i18n-placeholder="locationPlaceholder" placeholder="Location" autocomplete="off">
+        <button class="header__submit" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+      </form>
+
+      <div class="header__actions">
+        <button class="header__btn" id="themeToggle" aria-label="Toggle theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="header__btn header__btn--lang" id="langToggle" aria-label="Toggle language">
+          <span class="lang-en">EN</span>
+          <span class="lang-ar">AR</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="filters">
+      <div class="container">
+        <div class="filters__bar">
+          <div class="filters__group">
+            <select id="filterJobType" class="filters__select">
+              <option value="">All Types</option>
+              <option value="full-time">Full-Time</option>
+              <option value="part-time">Part-Time</option>
+              <option value="contract">Contract</option>
+              <option value="remote">Remote</option>
+              <option value="internship">Internship</option>
+            </select>
+          </div>
+          <div class="filters__group">
+            <select id="filterWorkType" class="filters__select">
+              <option value="">All</option>
+              <option value="remote">Remote</option>
+              <option value="hybrid">Hybrid</option>
+              <option value="onsite">On-site</option>
+            </select>
+          </div>
+          <div class="filters__group">
+            <select id="filterDatePosted" class="filters__select">
+              <option value="">Any Time</option>
+              <option value="24h">Past 24h</option>
+              <option value="3d">Past 3 Days</option>
+              <option value="7d">Past Week</option>
+              <option value="30d">Past Month</option>
+            </select>
+          </div>
+          <div class="filters__group">
+            <select id="filterSalary" class="filters__select">
+              <option value="">Any Salary</option>
+              <option value="50000">$50k+</option>
+              <option value="75000">$75k+</option>
+              <option value="100000">$100k+</option>
+              <option value="150000">$150k+</option>
+            </select>
+          </div>
+          <div class="filters__group">
+            <input type="text" id="filterLocationInput" class="filters__input" placeholder="Filter by location..." autocomplete="off">
+          </div>
+          <label class="filters__toggle">
+            <input type="checkbox" id="filterRemote">
+            <span>Remote</span>
+          </label>
+          <button class="filters__clear" id="clearFilters">Clear</button>
+        </div>
+        <div class="filters__sources" id="filterSources">
+          <span class="filters__sources-label">Sources:</span>
+          <div class="filters__sources-tags" id="filterSourcesTags"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="jobs">
+      <div class="container">
+        <div class="jobs__header">
+          <span class="jobs__count" id="jobCount">0</span>
+          <span class="jobs__label" id="jobsLabel" data-i18n="jobsFound">jobs found</span>
+        </div>
+
+        <div class="jobs__container" id="jobsContainer">
+          <div class="jobs__placeholder" id="jobsPlaceholder">
+            <p class="placeholder__text">Search for jobs to get started</p>
+            <p class="placeholder__hint">Try a role like "Software Engineer" or "Product Manager"</p>
+          </div>
+          <div class="jobs__grid" id="jobsGrid" hidden></div>
+        </div>
+
+        <div class="jobs__pagination" id="pagination" hidden>
+          <button class="pagination__btn" id="prevPage" disabled>&larr; Prev</button>
+          <span class="pagination__info" id="pageInfo">Page 1 of 1</span>
+          <button class="pagination__btn" id="nextPage" disabled>Next &rarr;</button>
+        </div>
+
+        <div class="jobs__fallback" id="fallbackContainer" hidden></div>
+      </div>
+    </section>
+
+    <section class="quote">
+      <div class="container">
+        <blockquote class="quote__text">&ldquo;<span data-i18n="quoteText">The future depends on what you do today.</span>&rdquo;</blockquote>
+        <cite class="quote__author" data-i18n="quoteAuthor">&mdash; Mahatma Gandhi</cite>
+      </div>
+    </section>
+
+    <section class="ext-search" id="extSearch" hidden>
+      <div class="container">
+        <div class="ext-search__header">
+          <h2 class="ext-search__title" data-i18n="searchAssistTitle">Search More Jobs</h2>
+          <p class="ext-search__subtitle" data-i18n="externalSearchHint">Find more opportunities on these platforms</p>
+        </div>
+        <div class="ext-search__grid" id="extSearchGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="footer__copy">&copy; <span id="currentYear"></span> Smart Job Finder</span>
+      <nav class="footer__nav">
+        <a href="#" data-i18n="privacy">Privacy</a>
+        <a href="#" data-i18n="terms">Terms</a>
+        <a href="#" data-i18n="contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/searchProviders.js"></script>
+  <script src="js/quota.js"></script>
+  <script src="js/countryData.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/processor.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/ux.js"></script>
+  <script src="js/queryBuilder.js"></script>
+  <script src="js/externalsearch.js"></script>
+  <!-- Engine Layer – Scalable Pipeline Architecture -->
+  <script src="js/engine/normalize.js"></script>
+  <script src="js/engine/deduplicate.js"></script>
+  <script src="js/engine/countryFilter.js"></script>
+  <script src="js/engine/merge.js"></script>
+  <script src="js/engine/ranking.js"></script>
+  <script src="js/engine/apiManager.js"></script>
+  <script src="js/engine/render.js"></script>
+  <script src="js/engine/orchestrator.js"></script>
+  <script src="js/external/aiLayer.js"></script>
+  <script src="js/loadingBar.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
